@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { POLICIES } from "@/lib/policies";
 import { MapPin, Phone, Clock, ArrowUpRight, Sparkles, ShieldCheck } from "lucide-react";
 
 const SHOP_LINKS = [
@@ -42,8 +43,8 @@ export function Footer() {
         {/* ── MAIN FOOTER GRID ── */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
 
-          {/* 1. BRAND INTRODUCTION (col-span-5) */}
-          <div className="lg:col-span-5 space-y-5">
+          {/* 1. BRAND INTRODUCTION (col-span-3) */}
+          <div className="lg:col-span-3 space-y-5">
             <Link href="/cakes" className="inline-flex items-center gap-3.5 group">
               <div className="relative w-11 h-11 rounded-xl overflow-hidden bg-white/10 border border-white/15 group-hover:border-[#F59E0B] transition-colors p-1 shrink-0">
                 <Image
@@ -139,6 +140,20 @@ export function Footer() {
             </div>
           </div>
 
+          <nav aria-labelledby="footer-legal" className="space-y-4 lg:col-span-2">
+            <h3 id="footer-legal" className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#F59E0B]">
+              Legal
+            </h3>
+            <ul className="space-y-2.5">
+              {Object.values(POLICIES).map(({ href, title }) => (
+                <li key={href}>
+                  <Link href={href} className="inline-block py-1 text-sm text-stone-300 hover:text-white hover:underline">
+                    {title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
         {/* ── DECORATIVE SUB-LINE ── */}
